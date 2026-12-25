@@ -1,0 +1,84 @@
+name: Check live delivery
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify HTTPS and all 35 published files
+        run: |
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/credits.txt" -o sample
+          test "$(git hash-object --no-filters sample)" = "8142b550aaf232027745a5ab1d36df95f3de83d7"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-0.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "f9a8652dd8ec4f5e41dccd8d8cf13af93ef4e8dc"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-1.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "d9b29f46ed2306cc92eed6614d7fd6e6dd073840"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-10.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "47d0790172ee953e687cbd0b1d8d5a743c893127"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-11.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "2d22f52f29adb5fc4551b5e6a8178fd43967b475"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-12.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "fcb7844bb2bca0c0c291fcd1572f931c7fad708b"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-13.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "e7a3be052be05c3e19a47fe7d4a40b53f21d6e2b"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-14.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "9153ca2bb20370a1c9ec5918212688519d43181e"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-15.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "0c4fe5f3f8f590aa7026370ccc8aa1aa09c4cf86"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-16.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "24bd6122c93789bf6d7fbad80f1a1a736035912d"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-17.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "2c64597cbfbb910b62d0c3e2c3671702b74179f3"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-18.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "a5a73a307985f687ee437ef37e757d42129c1638"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-19.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "b43e0614b98f8e8e2ce6d0739895ff54f2503e19"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-2.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "4d82ee4df7e4a7f33896c73f9a7f91ca8b26b453"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-20.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "bc9f62acf2c0bc1fe4658af0baffa78098e3c4e5"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-21.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "1c2cb6b38618b42b8c53536365aeeda2d386344a"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-22.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "3a3e34585d4b8de1e10c793b87cfddf95bf3a81b"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-23.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "38a8871bfa6df4bbdf638d8dad9583ab5d0953ed"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-24.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "342ddc2a772e6e6e4d30e2820d7a6f75f147b11c"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-25.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "3a595c4b1478a2d86c7d3a93ab4ba6c595b6e65d"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-26.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "6101e5df4781607907f83faf2e5c02f6db3d487a"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-27.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "d29830b0e2c18f3616ee650097d8ea3382515e47"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-28.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "6da3765065ed5aaf684a70e0f55e91d3414f0272"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-29.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "ed5473f809135490d1ca8d4bbdd9f962b4b7f304"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-3.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "c3d3d626cf317a157543b7d538c5632638ec4309"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-30.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "fc8a4e14a22071507270fae0aafa89c34d69167a"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-31.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "e7c9109cc32c90ec0bc673d633db676205e926eb"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-32.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "35ff23a283aae671926a4746ff1af735c5b81a45"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-4.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "205a938f7c538d327e16f38522d2b9ede96fe597"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-5.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "45318e06ae4df1deaea163104af68849f313d720"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-6.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "5681f4c0051ec8ecd45cab4f1dc19e4c30d7a78e"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-7.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "0e497ade4823c58a7ada0e0d117a97822f178874"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-8.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "2e7be87a30bc6485ea1677854ba06e53420c31b2"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/film-9.bin" -o sample
+          test "$(git hash-object --no-filters sample)" = "8d9b427af21cca83b9d93b5c9b803277c0d4bb01"
+          curl -fsSL --retry 3 --max-time 30 "https://citibanking.github.io/special-delivery-film/" -o sample
+          test "$(git hash-object --no-filters sample)" = "1d28a7e991d3295884e194085a48e7c91455a4fa"
+          echo "All live files verified."
