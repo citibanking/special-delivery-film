@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#321e17"><title>Special Delivery • A parcel is waiting</title>
+<meta property="og:title" content="Special Delivery • A parcel is waiting">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 42%,#743c28 0,#361a13 55%,#200e0a);color:#ffedcb;font-family:Georgia,serif}main{padding:24px;max-width:30rem}h1{font-size:clamp(2rem,9vw,3rem);font-weight:400;font-style:italic;margin:26px 0 15px}p{font:16px/1.55 system-ui,sans-serif;margin:0 auto;max-width:20rem}svg{filter:drop-shadow(0 8px 15px #20060080);transform:rotate(-7deg)}button{font:600 16px system-ui;background:#ffedcb;color:#55271b;border:none;border-radius:40px;padding:14px 30px;margin:24px}a{color:#efd0a7;font:14px system-ui;position:fixed;bottom:24px;left:50%;transform:translateX(-50%)}
+</style></head><body><main>
+<svg width="105" height="78" viewBox="0 0 105 78" aria-hidden="true"><rect x="3" y="5" width="99" height="68" rx="5" fill="#f7d69e"/><path d="M4 71L52 33 101 71M4 7L52 48 101 7" fill="#ffe5b7" stroke="#bb7c48" stroke-width="2"/><circle cx="52" cy="46" r="15" fill="#922d22" stroke="#732218" stroke-width="3"/><text x="52" y="52" font-size="20" fill="#ffcf94" text-anchor="middle">♥</text></svg>
+<h1>Special Delivery</h1><p role="status">Opening the envelope…</p><button hidden>Try again</button><a href="./credits.txt">Credits</a></main>
+<script>
+(async()=>{
+ const msg=document.querySelector('p'), retry=document.querySelector('button')
+ const link=location.hash.slice(1)
+ if(!/^[A-Za-z0-9_-]{43}$/.test(link)){msg.textContent='Open the complete link you received to see your delivery.';return}
+ if(!window.crypto?.subtle||!window.DecompressionStream){msg.textContent='Open the full link in a recent version of Chrome, Safari or Firefox.';return}
+ try{
+  const secret=Uint8Array.from(atob(link.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+  const k=await crypto.subtle.importKey('raw',secret,'AES-GCM',false,['decrypt'])
+
+  const parts=new Array(33)
+  let next=0,received=0
+  async function worker(){
+   while(next<parts.length){
+    const i=next++
+    for(let retry=0;retry<3;retry++){
+     try{
+      const response=await fetch('./film-'+i+'.bin',{referrerPolicy:'no-referrer',credentials:'omit'})
+      if(!response.ok)throw Error()
+      const part=await response.arrayBuffer()
+      if(part.byteLength!==Math.min(196608,6341548-i*196608))throw Error()
+      parts[i]=part
+      received+=part.byteLength
+      msg.textContent='Opening the envelope… '+Math.floor(received*100/6341548)+'%'
+      break
+     }catch(e){
+      if(retry===2)throw e
+      await new Promise(resolve=>setTimeout(resolve,650*(retry+1)))
+     }
+    }
+   }
+  }
+  await Promise.all(Array.from({length:5},worker))
+  const bytes=new Uint8Array(await new Blob(parts).arrayBuffer())
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.subarray(12))
+  const html=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+  document.open();document.write(html);document.close()
+ }catch(e){
+  msg.textContent=e.name==='OperationError'?'This link did not open the envelope. Please use the original, complete link.':'Your delivery could not load. Check your connection and try again.'
+  retry.hidden=false;retry.onclick=()=>location.reload()
+ }
+})()
+</script></body></html>
